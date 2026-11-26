@@ -1,0 +1,12 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Check } from "lucide-react";
+import { PublicShell } from "@/components/layout/public-shell";
+
+export default function PricingPage() {
+  const [yearly, setYearly] = useState(true);
+  const plans = [{name:"Free",price:0,desc:"For curious explorers",features:["Save favorite tools","Create 3 collections","Basic comparisons"]},{name:"Pro",price:yearly?12:15,desc:"For professionals building a stack",features:["Unlimited collections","Advanced comparisons","Personalized discovery","Early catalog updates"]},{name:"Enterprise",price:null,desc:"For teams standardizing AI",features:["Team workspaces","Admin controls","Curated recommendations","Priority support"]}];
+  return <PublicShell><div className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-20"><div className="text-center"><span className="text-xs text-violet-400">Illustrative pricing</span><h1 className="mt-3 text-4xl font-semibold">Simple plans for smarter discovery</h1><p className="mt-3 text-sm text-zinc-500">Choose how you want to explore and organize AI.</p><div className="mx-auto mt-7 flex w-fit rounded-lg border border-white/[0.08] p-1"><button onClick={() => setYearly(false)} className={`rounded-md px-3 py-1.5 text-xs ${!yearly?"bg-white/[0.08]":"text-zinc-500"}`}>Monthly</button><button onClick={() => setYearly(true)} className={`rounded-md px-3 py-1.5 text-xs ${yearly?"bg-white/[0.08]":"text-zinc-500"}`}>Yearly <span className="text-green-400">-20%</span></button></div></div><div className="mt-10 grid gap-4 lg:grid-cols-3">{plans.map((plan) => <div key={plan.name} className={`rounded-xl border p-6 ${plan.name==="Pro"?"border-violet-400/25 bg-violet-500/[0.04]":"border-white/[0.07] bg-[#141419]"}`}><h2 className="font-semibold">{plan.name}</h2><p className="mt-2 text-xs text-zinc-500">{plan.desc}</p><div className="mt-6 text-4xl font-semibold">{plan.price===null?<span className="text-xl">Custom</span>:<><span>${plan.price}</span><span className="text-sm font-normal text-zinc-600">/month</span></>}</div><ul className="mt-6 space-y-3">{plan.features.map((feature)=><li key={feature} className="flex items-center gap-2 text-sm text-zinc-400"><Check className="size-4 text-violet-300" />{feature}</li>)}</ul><Link href="/register" className={`mt-7 flex h-10 items-center justify-center rounded-lg text-sm ${plan.name==="Pro"?"bg-violet-600":"border border-white/[0.09]"}`}>{plan.name==="Enterprise"?"Contact sales":"Get started"}</Link></div>)}</div></div></PublicShell>;
+}
